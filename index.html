@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neely Board</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Montserrat, sans-serif;
+    }
+
+    .masthead {
+      background-color: gold;
+      height: 75px;
+      padding-top: 10px;
+      font-size: x-large;
+    }
+
+    .centeredText {
+      text-align: center;
+      color: black;
+    }
+
+    .main-area {
+      border: 4px solid lightgray;
+      background-color: lightgoldenrodyellow;
+      padding-bottom: 2em;
+    }
+
+    .centered {
+      margin-left: auto;
+      margin-right: auto;
+      width: min(1100px, 96%);
+    }
+
+    .cards {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 2em;
+      padding: 5px;
+    }
+
+    .card {
+      background: transparent;
+      flex: 0 1 200px;
+      max-width: 260px;
+      height: 300px;
+      position: relative;
+      perspective: 1000px;
+      margin-bottom: 1em;
+    }
+
+    .card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.6s;
+      transform-style: preserve-3d;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+    .card:hover .card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .card-front,
+    .card-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      background: white;
+      text-decoration: none;
+      color: black;
+      display: block;
+      height: 100%;
+      box-sizing: border-box;
+    }
+
+    .card-back {
+      background-color: gold;
+      border: 5px solid goldenrod;
+      color: darkolivegreen;
+      transform: rotateY(180deg);
+    }
+
+    .pixHolder {
+      text-align: center;
+      background-color: pink;
+    }
+
+    .pixHolder img {
+      padding-top: 5px;
+      width: 80%;
+      height: 150px;
+      border-radius: 15px;
+      object-fit: cover;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .card-content {
+      padding: 1.2em;
+    }
+
+    .card-content h3 {
+      margin: 0.2em 0 0.6em 0;
+      font-family: Georgia, serif;
+      font-size: 1.35rem;
+      line-height: 1.05;
+    }
+
+    .card-content p {
+      margin: 0.4em 0;
+      font-size: 1rem;
+      line-height: 1.15;
+      font-weight: 600;
+    }
+
+    ul {
+      margin: 0.4em 0 0 1.2em;
+      list-style-image: url("smaller_viking.gif");
+      font-family: Georgia, serif;
+      font-size: 1.1rem;
+    }
+
+    [status="important"] .card-front,
+    [status="important"] .card-back {
+      border: 6px dashed green;
+    }
+
+    [status="done"]::before {
+      content: "\2713";
+      font-size: 10rem;
+      font-weight: bolder;
+      color: green;
+      position: absolute;
+      top: 5px;
+      left: 5px;
+      z-index: 5;
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    @media screen and (min-width: 600px) {
+      .card {
+        flex: 0 1 200px;
+        max-width: 200px;
+        margin-bottom: 1em;
+      }
+    }
+
+    @media screen and (max-width: 599px) {
+      .card {
+        flex: 0 1 calc(45% - 0.1em);
+        margin-bottom: 1em;
+      }
+
+      .masthead {
+        height: 125px;
+        padding-top: 10px;
+        font-size: large;
+      }
+
+      .card-content h3 {
+        font-size: 1.2rem;
+      }
+    }
+
+    @media screen and (min-width: 800px) {
+      .cards {
+        margin-top: inherit;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="masthead">
+    <h1 class="centeredText">Neely Board</h1>
+  </header>
+
+  <main class="main-area">
+    <div class="centered">
+      <section class="cards">
+
+        <article class="card">
+          <div class="card-inner">
+            <a class="card-front" href="#">
+              <div class="pixHolder">
+                <img src="fractions.png" alt="fractions" />
+              </div>
+              <div class="card-content">
+                <h3>Math - Fractions</h3>
+                <ul>
+                  <li>half,quarter?</li>
+                </ul>
+              </div>
+            </a>
+            <a class="card-back" href="#">
+              <div class="card-content">
+                <h3>Fractions</h3>
+                <p>A fraction is part of a whole.</p>
+                <ul>
+                  <li>Top = numerator</li>
+                  <li>Bottom = denominator</li>
+                </ul>
+              </div>
+            </a>
+          </div>
+        </article>
+
+        <article class="card" status="important">
+          <div class="card-inner">
+            <a class="card-front" href="#">
+              <div class="pixHolder">
+                <img src="sightwords.png" alt="sight words" />
+              </div>
+              <div class="card-content">
+                <h3>Weekly Word</h3>
+                <ul>
+                  <li>character</li>
+                </ul>
+              </div>
+            </a>
+            <a class="card-back" href="#">
+              <div class="card-content">
+                <h3>Character</h3>
+                <p>A character is a person in a story.</p>
+                <ul>
+                  <li>Who is the main character?</li>
+                  <li>What do they want?</li>
+                </ul>
+              </div>
+            </a>
+          </div>
+        </article>
+
+        <article class="card" status="done">
+          <div class="card-inner">
+            <a class="card-front" href="#">
+              <div class="pixHolder">
+                <img src="geography.jpg" alt="geography map" />
+              </div>
+              <div class="card-content">
+                <h3>Geography</h3>
+                <ul>
+                  <li>Where is Ukraine?</li>
+                </ul>
+              </div>
+            </a>
+            <a class="card-back" href="#">
+              <div class="card-content">
+                <h3>Ukraine</h3>
+                <p>Ukraine is in Eastern Europe.</p>
+                <ul>
+                  <li>North of the Black Sea</li>
+                  <li>Near Poland and Russia</li>
+                </ul>
+              </div>
+            </a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-inner">
+            <a class="card-front" href="#">
+              <div class="pixHolder">
+                <img src="presidents.jpg" alt="presidents" />
+              </div>
+              <div class="card-content">
+                <h3>Presidents</h3>
+                <ul>
+                  <li>first president?</li>
+                </ul>
+              </div>
+            </a>
+            <a class="card-back" href="#">
+              <div class="card-content">
+                <h3>Presidents</h3>
+                <p>The first U.S. President was George Washington.</p>
+                <ul>
+                  <li>Served 1789–1797</li>
+                </ul>
+              </div>
+            </a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-inner">
+            <a class="card-front" href="#">
+              <div class="pixHolder">
+                <img src="cezanne.jpg" alt="artist painting" />
+              </div>
+              <div class="card-content">
+                <h3>Artist</h3>
+                <ul>
+                  <li>Cézanne</li>
+                </ul>
+              </div>
+            </a>
+            <a class="card-back" href="#">
+              <div class="card-content">
+                <h3>Cézanne</h3>
+                <p>Paul Cézanne was a French painter.</p>
+                <ul>
+                  <li>Portraits </li>
+                  <li>Landscapes</li>
+                </ul>
+              </div>
+            </a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-inner">
+            <a class="card-front" href="#">
+              <div class="pixHolder">
+                <img src="money.jpg" alt="money" />
+              </div>
+              <div class="card-content">
+                <h3>Money</h3>
+                <ul>
+                  <li>exchange rate</li>
+                </ul>
+              </div>
+            </a>
+            <a class="card-back" href="#">
+              <div class="card-content">
+                <h3>Exchange Rate</h3>
+                <p>How much one currency is worth in another.</p>
+                <ul>
+                  <li>USD to EUR</li>
+                  <li>Rates change</li>
+                </ul>
+              </div>
+            </a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-inner">
+            <a class="card-front" href="#">
+              <div class="pixHolder">
+                <img src="rugby.jpg" alt="rugby" />
+              </div>
+              <div class="card-content">
+                <h3>Rugby</h3>
+                <ul>
+                  <li>scrum</li>
+                </ul>
+              </div>
+            </a>
+            <a class="card-back" href="#">
+              <div class="card-content">
+                <h3>Scrum</h3>
+                <p>A restart where players push together for the ball.</p>
+                <ul>
+                  <li>8 players per team</li>
+                </ul>
+              </div>
+            </a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-inner">
+            <a class="card-front" href="#">
+              <div class="pixHolder">
+                <img src="calcium.jpg" alt="calcium foods" />
+              </div>
+              <div class="card-content">
+                <h3>Calcium</h3>
+                <ul>
+                  <li>milk, cheese</li>
+                </ul>
+              </div>
+            </a>
+            <a class="card-back" href="#">
+              <div class="card-content">
+                <h3>Calcium</h3>
+                <p>Helps build strong bones and teeth.</p>
+                <ul>
+                  <li>Dairy foods</li>
+                  <li>Leafy greens</li>
+                  <li>Fortified foods</li>
+                </ul>
+              </div>
+            </a>
+          </div>
+        </article>
+
+      </section>
+    </div>
+  </main>
+</body>
+</html>
